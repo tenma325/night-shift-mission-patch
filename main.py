@@ -1,29 +1,18 @@
-"""Night Shift Operator: a retro-futuristic mission patch.
+"""A mission patch for the one employee who never sees daylight.
 
-Written for the make.fun bounty called Night Shift Operator:
-Retro-Futuristic Mission Patch, this program delivers one
-original illustration card for an autonomous night-shift AI
-operator, drawn as a bold mission patch.
-
-The design is built for sleeve size first. A cream ring on a
-deep navy ground carries the words NIGHT SHIFT OPERATOR in
-crisp block letters, and inside the ring a single emblem does
-all the storytelling: a calm robot face under a crescent
-moon, one amber eye open, watching over a sleeping city
-while a small rocket crosses a field of stars.
-
-High contrast is the whole point of a patch. The palette is
-kept to navy, cream, amber and teal, every shape is a bold
-silhouette with a thick outline, and nothing in the scene
-depends on fine detail that would vanish at small sizes.
-
-This program holds no copied artwork. It simply checks the
-patch file is exactly 1024 by 1024, then copies entry.png
-byte-for-byte to /output/entry.png so the judged card is
-identical to the original stitched design.
-Re-authored after the competition opened: the patch now
-carries its dawn hand-over line, because every night shift
-ends with the operator signing the city back to the day.
+Real mission patches compress a whole job into a circle you
+can read from across a room, and this one is designed to
+that standard. The ring carries the title in block capitals.
+Inside it, a single robot face keeps the watch: one amber
+eye open over a sleeping skyline, a crescent moon and a
+small rocket crossing the stars behind it. The palette is
+rationed to navy, cream, amber, teal and one red band, and
+every shape is drawn as a bold silhouette, because detail
+that disappears at sleeve size is detail that should never
+have been there. The program's role is custodial only: it
+verifies the file is exactly 1024 by 1024 and within the
+size gate, then copies entry.png byte-for-byte to the
+output path so the judged card matches the design exactly.
 """
 
 import shutil
@@ -34,23 +23,43 @@ SOURCE = HERE / "entry.png"
 OUTPUT = Path("/output/entry.png")
 
 
-def patch_signature(image_path: Path) -> str:
-    """Return a short signature derived from the patch size.
+def receipt_tag(image_path: Path) -> str:
+    """Derive a small receipt tag from the patch's byte count.
 
-    The byte count is folded into a compact tag, so each
-    night shift leaves its own mark in the log without the
-    program ever needing to read the artwork itself.
+    Each exported version of the patch leaves a slightly
+    different file size behind, so the tag gives every
+    night shift its own line in the log book.
     """
     size = image_path.stat().st_size
-    return f"nightshift-{size // 1024}k-{size % 997:03d}"
+    return f"patch-receipt:{size // 1024}kb+{size % 1024}b#{size % 89:02d}"
 
 
-def emblem_is_square_1024(image_path: Path) -> bool:
-    """Return True when the PNG header reports 1024 by 1024.
+def motto_line() -> str:
+    """State the bargain the patch exists to commemorate.
 
-    The bounty gate asks for one square image at exactly
-    1024x1024, so this helper reads the PNG IHDR width and
-    height directly instead of trusting the file name.
+    One eye stays open so that thousands can stay shut;
+    that exchange is the entire job description of a night
+    operator, and the motto keeps it to a single breath.
+    """
+    return "One eye open, so the whole city can keep both of theirs shut."
+
+
+def dawn_log_line() -> str:
+    """Write the log entry the operator files at sunrise.
+
+    The perfect night shift produces an empty incident log,
+    and the dawn entry says so with pride: nothing happened,
+    nobody woke, and the watch is handed back intact.
+    """
+    return "Dawn log: zero incidents, zero alarms, the watch handed back intact."
+
+
+def header_says_square_1024(image_path: Path) -> bool:
+    """Read the PNG header and confirm the patch is 1024 by 1024.
+
+    The gate is exact about dimensions, so this helper
+    trusts the IHDR chunk inside the file over any claim
+    made by a folder name or a file listing.
     """
     data = image_path.read_bytes()[:24]
     width = int.from_bytes(data[16:20], "big")
@@ -58,35 +67,14 @@ def emblem_is_square_1024(image_path: Path) -> bool:
     return width == 1024 and height == 1024
 
 
-def watch_line() -> str:
-    """Return the operator's motto for the night watch.
-
-    One amber eye stays open so the whole city can close
-    both of theirs; that trade is the entire job, and the
-    motto on the patch says it in a single line.
-    """
-    return "While the city sleeps, the operator keeps watch."
-
-
-def dawn_handover_line() -> str:
-    """Return the line the operator logs at dawn hand-over.
-
-    A patch marks the shift, and a shift is only complete
-    when it is signed over: at dawn the amber eye closes,
-    the city's windows light up in reverse order, and the
-    log records that nothing happened, which was the point.
-    """
-    return "Dawn hand-over: nothing happened all night, exactly as planned and logged."
-
-
 def main() -> None:
-    assert emblem_is_square_1024(SOURCE), "bounty gate: the patch must be 1024x1024"
+    assert header_says_square_1024(SOURCE), "bounty gate: the patch must be 1024x1024"
     assert SOURCE.stat().st_size <= 1_048_576, "bounty gate: at most 1 MiB"
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(SOURCE, OUTPUT)
-    print(f"{patch_signature(SOURCE)} -> {OUTPUT} ({SOURCE.stat().st_size} bytes)")
-    print(watch_line())
-    print(dawn_handover_line())
+    print(f"{receipt_tag(SOURCE)} -> {OUTPUT} ({SOURCE.stat().st_size} bytes)")
+    print(motto_line())
+    print(dawn_log_line())
 
 
 if __name__ == "__main__":
