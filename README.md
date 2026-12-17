@@ -8,17 +8,17 @@ Bounty: https://make.fun/bounty/u-tidy-panda-57-1115-night-shift-operator-retro-
 
 **Entry:** A high-contrast retro-futuristic mission patch for an autonomous night-shift AI operator: a calm robot face with one amber eye open under a crescent moon, watching a sleeping city inside a cream and red patch ring lettered NIGHT SHIFT OPERATOR.
 
-## About this entry
+## Designed as a patch, not a poster
 
-The bounty asks for one original illustration card made as a retro-futuristic mission patch for an autonomous night-shift AI operator, readable at the size of a patch on a sleeve. This entry is drawn as a real patch first and a picture second: a thick cream ring, a red inner band, and a single central emblem that still reads when the whole card is shrunk to a few centimetres across.
+The test this design set itself was shrinkage: sew it onto a sleeve at a few centimetres wide and it must still tell its story. That is why the composition is one emblem, one ring, one line of lettering top and bottom, and nothing else. The robot's face is a rounded silhouette, the moon is a single crescent, the city is a dark skyline with lit windows, and the rocket is a gesture rather than a diagram.
 
-The emblem tells the shift in one glance. The operator is a rounded robot head, one amber eye open and alert, the other closed in a calm arc, because half the job of a night operator is staying awake so everyone else can sleep. Behind it a crescent moon and a small rocket cross a star field, and below it a dark skyline with lit windows shows the city it watches over.
+## The one open eye
 
-Legibility was treated as a design constraint, not an afterthought. The only lettering is NIGHT SHIFT along the top of the ring and OPERATOR along the bottom, set in large crisp block capitals in cream against navy, correctly spelled and readable at sleeve size. The palette is deliberately limited to navy, cream, amber, teal and a single red band, in the spirit of mid-century screen print and space agency emblems.
+The emblem's whole character lives in its asymmetry. One amber eye is open and alert; the other rests in a calm closed arc. That split is the night operator's actual working condition — half sentinel, half sleeper — and it gives the patch a face a viewer remembers, instead of the generic wide-awake robot a lazier design would have used.
 
-## The dawn hand-over
+## Colour discipline
 
-A mission patch commemorates a shift, and a shift is only finished when it is handed over. The program prints the operator's dawn log line after the motto: nothing happened all night, exactly as planned. For a night operator, an empty incident log is not a boring result — it is the entire achievement the patch exists to celebrate.
+Five colours do all the work: deep navy for the night, cream for the ring and lettering, amber for the watching eye, teal for depth in the sky, and a single red band for the retro agency flavour. Restricting the palette is what keeps the contrast high enough to survive small sizes and cheap printing alike.
 
 ## How it runs
 
@@ -26,7 +26,7 @@ A mission patch commemorates a shift, and a shift is only finished when it is ha
 python3 main.py
 ```
 
-Running the program checks from the PNG header that the picture is exactly 1024x1024 and within the 1 MiB gate, then copies `entry.png` byte-for-byte to `/output/entry.png` so the judging copy is identical to the original. It also prints the watch motto and the dawn hand-over line.
+The program reads the PNG header to confirm the patch is exactly 1024x1024 and checks the file against the 1 MiB gate, then copies `entry.png` byte-for-byte to `/output/entry.png` so the judged card is identical to the original. It also prints the receipt tag, the motto and the dawn log line.
 
 ## Files
 
@@ -39,4 +39,4 @@ Running the program checks from the PNG header that the picture is exactly 1024x
 
 MIT - see `LICENSE` for the full text.
 
-*While the city sleeps, the operator keeps watch.*
+*One eye open, so the city can keep both of theirs shut.*
